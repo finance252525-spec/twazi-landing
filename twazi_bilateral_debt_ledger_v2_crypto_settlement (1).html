@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>twazi | توازي — Institutional Bilateral Debt Ledger &amp; V2 Crypto Settlement</title>
+
+  <!-- Dynamic Inline SVG Favicon matching the Settled Squircle Logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='100' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23172546'/%3E%3Cstop offset='50%25' stop-color='%230B132B'/%3E%3Cstop offset='100%25' stop-color='%23050914'/%3E%3C/linearGradient%3E%3ClinearGradient id='bar' x1='24' y1='29' x2='76' y2='39' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='50%25' stop-color='%23E2E8F0'/%3E%3Cstop offset='100%25' stop-color='%2394A3B8'/%3E%3C/linearGradient%3E%3ClinearGradient id='stem' x1='45.5' y1='38.5' x2='45.5' y2='56' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23CBD5E1'/%3E%3Cstop offset='55%25' stop-color='%2394A3B8'/%3E%3Cstop offset='100%25' stop-color='%2364748B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='96' height='96' rx='24' fill='url(%23bg)' stroke='rgba(226,232,240,0.22)' stroke-width='2'/%3E%3Crect x='45.5' y='38.5' width='9' height='17.5' rx='1.5' fill='url(%23stem)'/%3E%3Crect x='24' y='29' width='52' height='10' rx='5' fill='url(%23bar)'/%3E%3Crect x='24' y='61' width='52' height='10' rx='5' fill='url(%23bar)'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, IBM Plex Sans Arabic, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+            arabic: ['"IBM Plex Sans Arabic"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       EXACT DESIGN TOKENS: ROYAL NAVY & SILVER (DARK DEFAULT) + WARM ALABASTER
+       Zero Gold Anywhere
+       ========================================================================= */
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #0B132B;
+      --bg-surface: #16213E;
+      --bg-subtle: #0F1933;
+      --border-ui: #233154;
+      --border-silver: rgba(226, 232, 240, 0.18);
+      --border-silver-strong: rgba(226, 232, 240, 0.36);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --header-glass: rgba(11, 19, 43, 0.84);
+
+      /* Primary Silver CTA */
+      --cta-bg: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%);
+      --cta-text: #0B132B;
+      --cta-shadow: 0 10px 26px -8px rgba(203, 213, 225, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+      /* Secondary Button */
+      --sec-bg: rgba(22, 33, 62, 0.88);
+      --sec-border: rgba(226, 232, 240, 0.22);
+      --sec-text: #F8FAFC;
+
+      /* Status Tokens */
+      --emerald-text: #10B981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.34);
+
+      --amber-text: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.34);
+
+      /* Squircle Rim & Depth */
+      --squircle-stroke: rgba(226, 232, 240, 0.18);
+      --squircle-shadow: 0 8px 20px -4px rgba(2, 6, 18, 0.72);
+
+      /* Atmospheric Grid & Glow */
+      --grid-line: rgba(226, 232, 240, 0.032);
+      --hero-glow: radial-gradient(720px circle at 50% -10%, rgba(203, 213, 225, 0.11), transparent 70%);
+      --card-shadow: 0 22px 48px -18px rgba(3, 7, 18, 0.72), inset 0 1px 0 rgba(248, 250, 252, 0.06);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #F8F9FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border-ui: #E2E8F0;
+      --border-silver: #CBD5E1;
+      --border-silver-strong: #94A3B8;
+      --text-primary: #0B132B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --header-glass: rgba(248, 249, 250, 0.88);
+
+      /* Primary CTA in Light Mode */
+      --cta-bg: linear-gradient(135deg, #0B132B 0%, #16213E 100%);
+      --cta-text: #F8FAFC;
+      --cta-shadow: 0 12px 26px -8px rgba(11, 19, 43, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+      /* Secondary Button */
+      --sec-bg: #FFFFFF;
+      --sec-border: #CBD5E1;
+      --sec-text: #0B132B;
+
+      /* Status Tokens */
+      --emerald-text: #059669;
+      --emerald-bg: rgba(5, 150, 105, 0.10);
+      --emerald-border: rgba(5, 150, 105, 0.28);
+
+      --amber-text: #D97706;
+      --amber-bg: rgba(217, 119, 6, 0.10);
+      --amber-border: rgba(217, 119, 6, 0.28);
+
+      /* Squircle Rim & Soft Elevated Shadow */
+      --squircle-stroke: rgba(11, 19, 43, 0.12);
+      --squircle-shadow: 0 10px 22px -6px rgba(11, 19, 43, 0.24), 0 2px 6px -1px rgba(11, 19, 43, 0.12);
+
+      /* Crisp Architectural Grid */
+      --grid-line: rgba(11, 19, 43, 0.04);
+      --hero-glow: radial-gradient(720px circle at 50% -10%, rgba(148, 163, 184, 0.16), transparent 70%);
+      --card-shadow: 0 18px 36px -14px rgba(11, 19, 43, 0.08), 0 1px 3px rgba(11, 19, 43, 0.04);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .bg-institutional {
+      background-image:
+        var(--hero-glow),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Tabular Monospace Enforcement */
+    .tabular-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Brand Lockup Strict LTR Isolation */
+    .twazi-lockup {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .twazi-squircle-svg {
+      filter: drop-shadow(0 6px 14px rgba(3, 7, 18, 0.35));
+      transition: transform 0.22s ease;
+    }
+
+    [data-theme="light"] .twazi-squircle-svg {
+      filter: drop-shadow(0 8px 16px rgba(11, 19, 43, 0.22));
+    }
+
+    /* Reusable Surfaces */
+    .glass-nav {
+      background-color: var(--header-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-ui);
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-ui);
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .surface-card-silver {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-silver);
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-ui);
+    }
+
+    /* Primary & Secondary Buttons */
+    .btn-silver {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      box-shadow: var(--cta-shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    .btn-silver::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      left: -120%;
+      width: 60%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .btn-silver:hover::after {
+      left: 140%;
+    }
+
+    .btn-silver:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+
+    .btn-outline-silver {
+      background-color: var(--sec-bg);
+      color: var(--sec-text);
+      border: 1px solid var(--sec-border);
+      transition: border-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .btn-outline-silver:hover {
+      border-color: var(--border-silver-strong);
+      transform: translateY(-1px);
+    }
+
+    /* Status Badges */
+    .badge-confirmed {
+      color: var(--emerald-text);
+      background-color: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .badge-pending {
+      color: var(--amber-text);
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+    }
+
+    .pill-tab-active {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+    }
+
+    @keyframes confirmPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      75% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .flash-confirmed {
+      animation: confirmPulse 0.8s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-institutional min-h-screen antialiased selection:bg-slate-400/30">
+
+  <!-- Shared Reusable SVG Defs for the Settled Squircle Brand Mark -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <linearGradient id="twaziSquircleBg" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#172546" />
+        <stop offset="48%" stop-color="#0B132B" />
+        <stop offset="100%" stop-color="#050914" />
+      </linearGradient>
+      <linearGradient id="twaziSilverBar" x1="24" y1="29" x2="76" y2="39" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFFFF" />
+        <stop offset="50%" stop-color="#E2E8F0" />
+        <stop offset="100%" stop-color="#94A3B8" />
+      </linearGradient>
+      <linearGradient id="twaziSilverStem" x1="45.5" y1="38.5" x2="45.5" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#CBD5E1" />
+        <stop offset="55%" stop-color="#94A3B8" />
+        <stop offset="100%" stop-color="#64748B" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- =========================================================================
+       1. STICKY GLASSMORPHIC NAVBAR
+       ========================================================================= -->
+  <header class="glass-nav sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+
+      <!-- Settled Brand Lockup: [Squircle Icon] twazi | توازي -->
+      <a href="#" class="twazi-lockup gap-3 group focus:outline-none select-none" aria-label="twazi | توازي Home">
+        <svg class="twazi-squircle-svg w-9 h-9 sm:w-10 sm:h-10 shrink-0 group-hover:scale-[1.04]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#twaziSquircleBg)" stroke="var(--squircle-stroke)" stroke-width="2" />
+          <rect x="45.5" y="38.5" width="9" height="17.5" rx="1.5" fill="url(#twaziSilverStem)" />
+          <rect x="24" y="29" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+          <rect x="24" y="61" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+        </svg>
+        <span class="font-sans text-[1.4rem] sm:text-[1.6rem] font-bold tracking-[-0.03em] leading-none" style="color: var(--text-primary);">twazi</span>
+        <span class="h-6 w-px opacity-40" style="background-color: var(--text-secondary);" aria-hidden="true"></span>
+        <span class="font-arabic text-[1.3rem] sm:text-[1.45rem] font-bold leading-none" style="color: var(--text-primary);">توازي</span>
+      </a>
+
+      <!-- Smooth-Scroll Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+        <a href="#workspace" class="transition-colors hover:opacity-100" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'" data-i18n="nav_workspace">Workspace</a>
+        <a href="#settlement" class="transition-colors hover:opacity-100" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'" data-i18n="nav_settlement">Settlement</a>
+        <a href="#architecture" class="transition-colors hover:opacity-100" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'" data-i18n="nav_architecture">Architecture</a>
+        <a href="#security" class="transition-colors hover:opacity-100" style="color: var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'" data-i18n="nav_security">Security</a>
+      </nav>
+
+      <!-- Header Actions: Theme Toggle, EN | العربية Toggle, Primary Silver CTA -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button type="button" onclick="toggleTheme()" class="btn-outline-silver h-10 w-10 rounded-xl flex items-center justify-center focus:outline-none" aria-label="Toggle Dark or Light Theme" title="Toggle Theme">
+          <svg id="iconSun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="iconMoon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" onclick="toggleLanguage()" class="btn-outline-silver h-10 px-3 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-semibold focus:outline-none" aria-label="Toggle English or Arabic">
+          <span id="langEN" class="font-sans font-bold">EN</span>
+          <span class="opacity-40">|</span>
+          <span id="langAR" class="font-arabic opacity-65">العربية</span>
+        </button>
+
+        <button type="button" onclick="openLaunchModal()" class="btn-silver h-10 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap">
+          <span data-i18n="nav_cta">Launch Workspace</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         2. INSTITUTIONAL HERO SECTION + LIVE BILATERAL SUMMARY PREVIEW CARD
+         ========================================================================= -->
+    <section class="pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Hero Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-semibold surface-card-silver">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="hero_pill">V2 Settlement Live · Dual-Approval Bilateral Ledger</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold leading-[1.14] tracking-tight" style="color: var(--text-primary);" data-i18n="hero_title">
+              Financial Equilibrium Through Shared Clarity &amp; Verified Settlement.
+            </h1>
+
+            <p class="text-base sm:text-lg leading-relaxed" style="color: var(--text-secondary);" data-i18n="hero_desc">
+              Maintain an institutional-grade bilateral ledger with your counterparties where no balance changes unilaterally. Every proposal requires dual-member sign-off and settles directly on Ethereum Mainnet in USDT.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a href="#workspace" class="btn-silver px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base text-center" data-i18n="hero_cta_1">
+                Explore Live Ledger
+              </a>
+              <a href="#settlement" class="btn-outline-silver px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
+                <span data-i18n="hero_cta_2">Simulate V2 Settlement</span>
+                <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Visual: Live Bilateral Summary Card with Settled Squircle Header -->
+          <div class="lg:col-span-6">
+            <div class="surface-card-silver rounded-2xl p-5 sm:p-7 space-y-5">
+              <!-- Interactive Preview Header with Settled Squircle Icon -->
+              <div class="flex items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border-ui);">
+                <div class="flex items-center gap-3">
+                  <svg class="twazi-squircle-svg w-10 h-10 shrink-0" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#twaziSquircleBg)" stroke="var(--squircle-stroke)" stroke-width="2" />
+                    <rect x="45.5" y="38.5" width="9" height="17.5" rx="1.5" fill="url(#twaziSilverStem)" />
+                    <rect x="24" y="29" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+                    <rect x="24" y="61" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+                  </svg>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-bold" style="color: var(--text-primary);" data-i18n="hero_card_title">Bilateral Equilibrium Monitor</span>
+                    </div>
+                    <p class="text-xs mt-0.5" style="color: var(--text-secondary);" data-i18n="hero_card_sub">Riyadh Ventures ↔ Meridian Logistics</p>
+                  </div>
+                </div>
+                <span class="badge-confirmed px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                  </svg>
+                  <span data-i18n="hero_audit_badge">Audit Integrity 100%</span>
+                </span>
+              </div>
+
+              <!-- Live Mirrored KPI Strip -->
+              <div class="surface-subtle rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);" data-i18n="kpi_net">Net Position</span>
+                  <div id="heroNetPosition" class="tabular-mono text-2xl sm:text-3xl font-extrabold mt-0.5" style="color: var(--emerald-text);">+$4,200.00 USDT</div>
+                </div>
+                <div class="text-xs font-mono px-2.5 py-1 rounded-lg surface-card self-start sm:self-center" style="color: var(--text-secondary);">
+                  SEQ #<span id="heroSeqNum">108</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3.5">
+                <div class="surface-subtle rounded-xl p-4">
+                  <div class="text-xs font-medium" style="color: var(--text-secondary);" data-i18n="kpi_incoming">Incoming</div>
+                  <div id="heroIncoming" class="tabular-mono text-lg sm:text-xl font-bold mt-1" style="color: var(--text-primary);">$6,000.00 USDT</div>
+                </div>
+                <div class="surface-subtle rounded-xl p-4">
+                  <div class="text-xs font-medium" style="color: var(--text-secondary);" data-i18n="kpi_outgoing">Outgoing</div>
+                  <div id="heroOutgoing" class="tabular-mono text-lg sm:text-xl font-bold mt-1" style="color: var(--text-primary);">$1,800.00 USDT</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs pt-1" style="color: var(--text-secondary);">
+                <span data-i18n="hero_card_foot_l">Dual-member cryptographic state parity</span>
+                <span class="tabular-mono font-semibold" style="color: var(--text-primary);">ETH MAINNET · USDT</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. INTERACTIVE BILATERAL WORKSPACE & LEDGER SIMULATOR
+         ========================================================================= -->
+    <section id="workspace" class="py-16 sm:py-24 border-t" style="border-color: var(--border-ui);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="text-xs font-mono font-semibold uppercase tracking-widest" style="color: var(--text-secondary);" data-i18n="ws_eyebrow">INTERACTIVE WORKSPACE</div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);" data-i18n="ws_title">
+              Live Bilateral Ledger &amp; Dual-Approval Simulator
+            </h2>
+            <p class="text-sm sm:text-base" style="color: var(--text-secondary);" data-i18n="ws_subtitle">
+              Approve pending proposals, confirm removal requests, or submit a new obligation. Watch confirmed balances and the immutable audit log recalculate in real time.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" onclick="openProposalModal()" class="btn-silver px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span>+</span>
+              <span data-i18n="ws_btn_new">New Proposal</span>
+            </button>
+            <button type="button" onclick="resetLedgerDemo()" class="btn-outline-silver px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold" data-i18n="ws_btn_reset">
+              Reset Demo
+            </button>
+          </div>
+        </div>
+
+        <!-- Workspace Main Shell -->
+        <div class="surface-card-silver rounded-2xl p-5 sm:p-7 space-y-6">
+
+          <!-- Live Summary KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="surface-subtle rounded-xl p-4 sm:p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);" data-i18n="kpi_net">Net Balance</div>
+              <div id="wsKpiNet" class="tabular-mono text-2xl font-extrabold mt-1.5" style="color: var(--emerald-text);">+$4,200.00 USDT</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-4 sm:p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);" data-i18n="kpi_incoming_full">Incoming (Owed to You)</div>
+              <div id="wsKpiIncoming" class="tabular-mono text-2xl font-extrabold mt-1.5" style="color: var(--text-primary);">$6,000.00 USDT</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-4 sm:p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);" data-i18n="kpi_outgoing_full">Outgoing (You Owe)</div>
+              <div id="wsKpiOutgoing" class="tabular-mono text-2xl font-extrabold mt-1.5" style="color: var(--text-primary);">$1,800.00 USDT</div>
+            </div>
+          </div>
+
+          <!-- Filter Tabs & Audit Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-b pb-4" style="border-color: var(--border-ui);">
+            <div class="flex flex-wrap items-center gap-2" role="tablist">
+              <button type="button" id="filterAll" onclick="setLedgerFilter('all')" class="pill-tab-active px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all" data-i18n="filter_all">All</button>
+              <button type="button" id="filterConfirmed" onclick="setLedgerFilter('confirmed')" class="btn-outline-silver px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all" data-i18n="status_confirmed">Confirmed</button>
+              <button type="button" id="filterPending" onclick="setLedgerFilter('pending')" class="btn-outline-silver px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all" data-i18n="status_pending">Awaiting Confirmation</button>
+            </div>
+
+            <button type="button" onclick="toggleAuditDrawer()" class="text-xs font-mono font-semibold flex items-center gap-1.5 hover:underline" style="color: var(--text-secondary);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <span data-i18n="ws_toggle_audit">Immutable Audit Trail</span>
+              (<span id="auditCountBadge" class="tabular-mono">3</span>)
+            </button>
+          </div>
+
+          <!-- Ledger Entries List -->
+          <div id="ledgerList" class="space-y-3">
+            <!-- Dynamically populated by JS -->
+          </div>
+
+          <!-- Expandable Immutable Audit Trail Log -->
+          <div id="auditTrailDrawer" class="surface-subtle rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider" style="color: var(--text-secondary);">
+              <span data-i18n="ws_audit_heading">PostgreSQL Ordered Audit Log</span>
+              <span>IMMUTABLE · APPEND-ONLY</span>
+            </div>
+            <div id="auditLogList" class="space-y-2 max-h-44 overflow-y-auto pr-1">
+              <!-- Dynamically populated by JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. INTERACTIVE V2 CRYPTO-ONLY SETTLEMENT & +4% PROTOCOL FEE SIMULATOR
+         ========================================================================= -->
+    <section id="settlement" class="py-16 sm:py-24 border-t" style="border-color: var(--border-ui);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+        <div class="max-w-3xl space-y-2">
+          <div class="text-xs font-mono font-semibold uppercase tracking-widest" style="color: var(--text-secondary);" data-i18n="settle_eyebrow">V2 ON-CHAIN SETTLEMENT</div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);" data-i18n="settle_title">
+            Transparent USDT Settlement &amp; +4.00% Additive Protocol Fee
+          </h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);" data-i18n="settle_subtitle">
+            Select a confirmed payable entry from your workspace or enter any custom principal. The counterparty receives 100% of the principal while the V2 smart contract routes the 4.00% additive fee atomically.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+          <!-- Left: Principal Selector & Transparent Fee Math -->
+          <div class="lg:col-span-6 surface-card-silver rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-5">
+              <!-- Select Confirmed Payable Entry -->
+              <div class="space-y-2">
+                <label for="payableSelect" class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);" data-i18n="settle_select_label">
+                  Select Confirmed Payable Entry or Custom Amount
+                </label>
+                <select id="payableSelect" onchange="onPayableSelectChange()" class="w-full px-3.5 py-3 rounded-xl text-sm font-medium surface-subtle focus:outline-none" style="color: var(--text-primary); border-color: var(--border-silver);">
+                  <!-- Populated dynamically from confirmed outgoing entries + custom option -->
+                </select>
+              </div>
+
+              <!-- Custom Principal Input -->
+              <div class="space-y-2">
+                <label for="settlePrincipalInput" class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);" data-i18n="settle_principal_label">
+                  Debt Principal (USDT)
+                </label>
+                <div class="relative flex items-center">
+                  <span class="tabular-mono absolute left-4 rtl:left-auto rtl:right-4 text-lg font-bold" style="color: var(--text-secondary);">$</span>
+                  <input
+                    id="settlePrincipalInput"
+                    type="number"
+                    min="1"
+                    max="250000"
+                    step="10"
+                    value="1800"
+                    oninput="onCustomPrincipalInput(this.value)"
+                    class="tabular-mono w-full pl-9 pr-20 rtl:pl-20 rtl:pr-9 py-3.5 rounded-xl text-xl font-bold surface-subtle focus:outline-none"
+                    style="color: var(--text-primary); border-color: var(--border-silver);"
+                  />
+                  <span class="tabular-mono absolute right-4 rtl:right-auto rtl:left-4 text-xs font-bold px-2 py-1 rounded surface-card" style="color: var(--text-secondary);">USDT</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transparent Step-by-Step Math -->
+            <div class="surface-subtle rounded-xl p-5 space-y-3.5">
+              <div class="flex items-center justify-between text-sm">
+                <span style="color: var(--text-secondary);" data-i18n="math_principal">Debt Principal (100% routed to Counterparty)</span>
+                <span id="mathPrincipalVal" class="tabular-mono font-bold" style="color: var(--text-primary);">1,800.00 USDT</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span style="color: var(--text-secondary);" data-i18n="math_fee">Additive Protocol Fee (4.00%)</span>
+                <span id="mathFeeVal" class="tabular-mono font-bold" style="color: var(--text-primary);">+72.00 USDT</span>
+              </div>
+              <div class="pt-3.5 border-t flex items-center justify-between" style="border-color: var(--border-ui);">
+                <span class="text-sm sm:text-base font-bold" style="color: var(--text-primary);" data-i18n="math_total">Total Safe Payment Submission</span>
+                <span id="mathTotalVal" class="tabular-mono text-xl font-extrabold" style="color: var(--emerald-text);">1,872.00 USDT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 3-Step OKX Wallet Safe Payment Submission -->
+          <div class="lg:col-span-6 surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 pb-4 border-b" style="border-color: var(--border-ui);">
+                <div>
+                  <h3 class="text-lg font-bold" style="color: var(--text-primary);" data-i18n="okx_title">OKX Wallet Safe Payment Submission</h3>
+                  <p class="text-xs mt-0.5 font-mono" style="color: var(--text-secondary);">ETHEREUM MAINNET · ERC-20 USDT</p>
+                </div>
+                <span id="okxStatusPill" class="badge-pending px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap" data-i18n="status_pending">
+                  Awaiting Confirmation
+                </span>
+              </div>
+
+              <!-- 3-Step Flow -->
+              <div class="space-y-3">
+                <!-- Step 1 -->
+                <div id="okxStep1" class="surface-subtle rounded-xl p-4 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span id="okxStep1Num" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold border" style="border-color: var(--border-silver); color: var(--text-secondary);">1</span>
+                    <div>
+                      <div class="text-sm font-bold" style="color: var(--text-primary);" data-i18n="okx_step1">Connect OKX Wallet</div>
+                      <div id="okxWalletAddr" class="text-xs font-mono" style="color: var(--text-secondary);" data-i18n="okx_step1_sub">Non-custodial Mainnet signer</div>
+                    </div>
+                  </div>
+                  <button id="btnOkxStep1" type="button" onclick="executeOkxStep(1)" class="btn-silver px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap" data-i18n="okx_btn_connect">Connect</button>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="okxStep2" class="surface-subtle rounded-xl p-4 flex items-center justify-between gap-3 opacity-60">
+                  <div class="flex items-center gap-3">
+                    <span id="okxStep2Num" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold border" style="border-color: var(--border-silver); color: var(--text-secondary);">2</span>
+                    <div>
+                      <div class="text-sm font-bold" style="color: var(--text-primary);" data-i18n="okx_step2">Verify Split &amp; Approve USDT</div>
+                      <div class="text-xs" style="color: var(--text-secondary);" data-i18n="okx_step2_sub">Approve 100% principal + 4.00% fee allowance</div>
+                    </div>
+                  </div>
+                  <button id="btnOkxStep2" type="button" onclick="executeOkxStep(2)" disabled class="btn-outline-silver px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap disabled:opacity-40" data-i18n="okx_btn_approve">Approve</button>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="okxStep3" class="surface-subtle rounded-xl p-4 flex items-center justify-between gap-3 opacity-60">
+                  <div class="flex items-center gap-3">
+                    <span id="okxStep3Num" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold border" style="border-color: var(--border-silver); color: var(--text-secondary);">3</span>
+                    <div>
+                      <div class="text-sm font-bold" style="color: var(--text-primary);" data-i18n="okx_step3">Execute On-Chain Settlement</div>
+                      <div class="text-xs" style="color: var(--text-secondary);" data-i18n="okx_step3_sub">Broadcast atomic V2 contract &amp; record Tx hash</div>
+                    </div>
+                  </div>
+                  <button id="btnOkxStep3" type="button" onclick="executeOkxStep(3)" disabled class="btn-outline-silver px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap disabled:opacity-40" data-i18n="okx_btn_execute">Settle</button>
+                </div>
+              </div>
+
+              <!-- On-Chain Tx Hash Receipt -->
+              <div id="okxReceiptBox" class="hidden rounded-xl p-3.5 border flex flex-wrap items-center justify-between gap-2" style="background-color: var(--emerald-bg); border-color: var(--emerald-border);">
+                <div class="text-xs font-mono" style="color: var(--emerald-text);">
+                  <span data-i18n="okx_tx_label">Verified Tx Hash:</span>
+                  <strong id="okxTxHash" class="tabular-mono ml-1">0x9a4f...e81c</strong>
+                </div>
+                <button type="button" onclick="copySettlementHash()" id="btnCopyTx" class="text-xs font-mono font-bold underline" style="color: var(--emerald-text);" data-i18n="okx_copy">Copy Hash</button>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="button" onclick="resetOkxFlow()" class="text-xs font-semibold hover:underline" style="color: var(--text-secondary);" data-i18n="okx_reset">
+                Reset Settlement Simulator
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. CORE PILLARS & TECHNICAL TRUST ARCHITECTURE (3-Column Bento Grid)
+         ========================================================================= -->
+    <section id="architecture" class="py-16 sm:py-24 border-t" style="border-color: var(--border-ui);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="max-w-3xl space-y-2">
+          <div class="text-xs font-mono font-semibold uppercase tracking-widest" style="color: var(--text-secondary);" data-i18n="arch_eyebrow">TECHNICAL TRUST ARCHITECTURE</div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight" style="color: var(--text-primary);" data-i18n="arch_title">
+            Built for Zero-Dispute Bilateral Governance
+          </h2>
+        </div>
+
+        <div id="security" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Pillar 1 -->
+          <div class="surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-11 h-11 rounded-xl surface-subtle flex items-center justify-center" style="border-color: var(--border-silver);">
+                <svg class="w-5 h-5" style="color: var(--text-primary);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold" style="color: var(--text-primary);" data-i18n="pillar1_title">Dual-Member Approval Governance</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);" data-i18n="pillar1_desc">
+                No unilateral balance changes or silent deletions. Every new obligation, edit, or removal remains isolated in Awaiting Confirmation until both members sign off.
+              </p>
+            </div>
+            <div class="pt-4 border-t text-xs font-mono flex justify-between" style="border-color: var(--border-ui); color: var(--text-secondary);">
+              <span>CONSENSUS</span>
+              <span style="color: var(--emerald-text);">2-OF-2 REQUIRED</span>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-11 h-11 rounded-xl surface-subtle flex items-center justify-center" style="border-color: var(--border-silver);">
+                <svg class="w-5 h-5" style="color: var(--text-primary);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold" style="color: var(--text-primary);" data-i18n="pillar2_title">Ordered Ledger Sync &amp; Immutable Audit Trail</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);" data-i18n="pillar2_desc">
+                Engineered on Next.js and Supabase PostgreSQL with Row-Level Security and strict monotonic state transitions, preserving an append-only audit trail of every action.
+              </p>
+            </div>
+            <div class="pt-4 border-t text-xs font-mono flex justify-between" style="border-color: var(--border-ui); color: var(--text-secondary);">
+              <span>STACK</span>
+              <span>NEXT.JS · SUPABASE RLS</span>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-11 h-11 rounded-xl surface-subtle flex items-center justify-center" style="border-color: var(--border-silver);">
+                <svg class="w-5 h-5" style="color: var(--text-primary);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold" style="color: var(--text-primary);" data-i18n="pillar3_title">Verified On-Chain Settlement</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);" data-i18n="pillar3_desc">
+                100% non-custodial Ethereum Mainnet USDT smart contract split via OKX Wallet, routing exact principal to the counterparty with a transparent 4.00% additive fee.
+              </p>
+            </div>
+            <div class="pt-4 border-t text-xs font-mono flex justify-between" style="border-color: var(--border-ui); color: var(--text-secondary);">
+              <span>RAIL</span>
+              <span>ETH MAINNET · USDT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. DARK & LIGHT VISUAL PARITY STRIP + FINAL CTA
+         ========================================================================= -->
+    <section class="py-12 sm:py-20 border-t" style="border-color: var(--border-ui);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+        <!-- Visual Parity Strip (Side-by-Side Dark Royal Navy & Light Warm Alabaster Brand Preview) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-6 flex items-center justify-between border" style="background-color: #0B132B; border-color: #233154;">
+            <div class="twazi-lockup gap-3 select-none">
+              <svg class="w-9 h-9 shrink-0" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#twaziSquircleBg)" stroke="rgba(226,232,240,0.22)" stroke-width="2" />
+                <rect x="45.5" y="38.5" width="9" height="17.5" rx="1.5" fill="url(#twaziSilverStem)" />
+                <rect x="24" y="29" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+                <rect x="24" y="61" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+              </svg>
+              <span class="font-sans text-xl font-bold tracking-[-0.03em] text-[#F8FAFC]">twazi</span>
+              <span class="h-5 w-px bg-slate-500/50"></span>
+              <span class="font-arabic text-lg font-bold text-[#F8FAFC]">توازي</span>
+            </div>
+            <button type="button" onclick="setTheme('dark')" class="text-xs font-mono px-3 py-1.5 rounded-lg border text-slate-300 border-slate-700 hover:border-slate-400 transition-colors" data-i18n="parity_dark">
+              Royal Navy Mode
+            </button>
+          </div>
+
+          <div class="rounded-2xl p-6 flex items-center justify-between border" style="background-color: #F8F9FA; border-color: #E2E8F0;">
+            <div class="twazi-lockup gap-3 select-none">
+              <svg class="w-9 h-9 shrink-0" style="filter: drop-shadow(0 6px 12px rgba(11,19,43,0.2));" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#twaziSquircleBg)" stroke="rgba(11,19,43,0.12)" stroke-width="2" />
+                <rect x="45.5" y="38.5" width="9" height="17.5" rx="1.5" fill="url(#twaziSilverStem)" />
+                <rect x="24" y="29" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+                <rect x="24" y="61" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+              </svg>
+              <span class="font-sans text-xl font-bold tracking-[-0.03em] text-[#0B132B]">twazi</span>
+              <span class="h-5 w-px bg-slate-400/60"></span>
+              <span class="font-arabic text-lg font-bold text-[#0B132B]">توازي</span>
+            </div>
+            <button type="button" onclick="setTheme('light')" class="text-xs font-mono px-3 py-1.5 rounded-lg border text-[#0B132B] border-slate-300 hover:border-slate-500 transition-colors" data-i18n="parity_light">
+              Alabaster Mode
+            </button>
+          </div>
+        </div>
+
+        <!-- Final CTA Banner -->
+        <div class="surface-card-silver rounded-3xl p-8 sm:p-12 text-center space-y-5">
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight max-w-2xl mx-auto" style="color: var(--text-primary);" data-i18n="final_cta_title">
+            Bring Institutional Clarity to Every Bilateral Obligation.
+          </h2>
+          <p class="text-sm sm:text-base max-w-xl mx-auto" style="color: var(--text-secondary);" data-i18n="final_cta_desc">
+            Launch a shared dual-approval workspace in seconds and settle verified USDT balances directly on Ethereum Mainnet.
+          </p>
+          <div class="pt-2">
+            <button type="button" onclick="openLaunchModal()" class="btn-silver px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base" data-i18n="nav_cta">
+              Launch Workspace
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Institutional Footer featuring Settled [Squircle Icon] twazi | توازي Lockup -->
+  <footer class="border-t py-10" style="border-color: var(--border-ui);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="twazi-lockup gap-3 select-none">
+        <svg class="twazi-squircle-svg w-8 h-8 shrink-0" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#twaziSquircleBg)" stroke="var(--squircle-stroke)" stroke-width="2" />
+          <rect x="45.5" y="38.5" width="9" height="17.5" rx="1.5" fill="url(#twaziSilverStem)" />
+          <rect x="24" y="29" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+          <rect x="24" y="61" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+        </svg>
+        <span class="font-sans text-lg font-bold tracking-[-0.03em]" style="color: var(--text-primary);">twazi</span>
+        <span class="h-5 w-px opacity-40" style="background-color: var(--text-secondary);"></span>
+        <span class="font-arabic text-base font-bold" style="color: var(--text-primary);">توازي</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium" style="color: var(--text-secondary);">
+        <a href="#workspace" class="hover:underline" data-i18n="nav_workspace">Workspace</a>
+        <a href="#settlement" class="hover:underline" data-i18n="nav_settlement">Settlement</a>
+        <a href="#architecture" class="hover:underline" data-i18n="nav_architecture">Architecture</a>
+        <a href="#security" class="hover:underline" data-i18n="nav_security">Security</a>
+      </div>
+
+      <div class="text-xs text-center md:text-right" style="color: var(--text-muted);" data-i18n="footer_copy">
+        © 2026 twazi | توازي. Non-Custodial Bilateral Ledger &amp; V2 USDT Settlement.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL 1: + NEW PROPOSAL DRAWER / MODAL
+       ========================================================================= -->
+  <div id="proposalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="surface-card-silver rounded-2xl max-w-md w-full p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold" style="color: var(--text-primary);" data-i18n="modal_prop_title">New Bilateral Debt Proposal</h3>
+        <button type="button" onclick="closeProposalModal()" class="w-8 h-8 rounded-lg surface-subtle flex items-center justify-center text-xs" style="color: var(--text-secondary);">✕</button>
+      </div>
+
+      <div class="space-y-3.5">
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold" style="color: var(--text-secondary);" data-i18n="modal_prop_cp">Counterparty Name</label>
+          <input id="propCounterparty" type="text" value="Meridian Logistics" class="w-full px-3.5 py-2.5 rounded-xl text-sm surface-subtle focus:outline-none" style="color: var(--text-primary); border-color: var(--border-silver);" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold" style="color: var(--text-secondary);" data-i18n="modal_prop_note">Obligation Description</label>
+          <input id="propNote" type="text" placeholder="Customs Clearance Split" class="w-full px-3.5 py-2.5 rounded-xl text-sm surface-subtle focus:outline-none" style="color: var(--text-primary); border-color: var(--border-silver);" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold" style="color: var(--text-secondary);" data-i18n="modal_prop_dir">Direction</label>
+            <select id="propDirection" class="w-full px-3 py-2.5 rounded-xl text-sm surface-subtle focus:outline-none" style="color: var(--text-primary); border-color: var(--border-silver);">
+              <option value="incoming" data-i18n="dir_incoming">Incoming (Owed to You)</option>
+              <option value="outgoing" data-i18n="dir_outgoing">Outgoing (You Owe)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold" style="color: var(--text-secondary);" data-i18n="modal_prop_amt">Amount (USDT)</label>
+            <input id="propAmount" type="number" min="10" max="100000" step="10" value="950" class="tabular-mono w-full px-3.5 py-2.5 rounded-xl text-sm surface-subtle focus:outline-none" style="color: var(--text-primary); border-color: var(--border-silver);" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeProposalModal()" class="btn-outline-silver px-4 py-2.5 rounded-xl text-xs font-semibold" data-i18n="modal_cancel">Cancel</button>
+        <button type="button" onclick="submitProposalModal()" class="btn-silver px-5 py-2.5 rounded-xl text-xs font-bold" data-i18n="modal_prop_submit">Submit Proposal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: LAUNCH WORKSPACE MODAL
+       ========================================================================= -->
+  <div id="launchModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="surface-card-silver rounded-2xl max-w-md w-full p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="twazi-lockup gap-2.5">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 100 100" fill="none">
+            <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#twaziSquircleBg)" stroke="var(--squircle-stroke)" stroke-width="2" />
+            <rect x="45.5" y="38.5" width="9" height="17.5" rx="1.5" fill="url(#twaziSilverStem)" />
+            <rect x="24" y="29" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+            <rect x="24" y="61" width="52" height="10" rx="5" fill="url(#twaziSilverBar)" />
+          </svg>
+          <span class="font-sans text-base font-bold tracking-[-0.03em]" style="color: var(--text-primary);">twazi</span>
+          <span class="h-4 w-px opacity-40" style="background-color: var(--text-secondary);"></span>
+          <span class="font-arabic text-sm font-bold" style="color: var(--text-primary);">توازي</span>
+        </div>
+        <button type="button" onclick="closeLaunchModal()" class="w-8 h-8 rounded-lg surface-subtle flex items-center justify-center text-xs" style="color: var(--text-secondary);">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-lg font-bold" style="color: var(--text-primary);" data-i18n="launch_title">Initialize Bilateral Workspace</h3>
+        <p class="text-sm leading-relaxed" style="color: var(--text-secondary);" data-i18n="launch_desc">
+          Sign in with Google OAuth to provision an isolated Supabase RLS workspace and pair with your counterparty for dual-approval tracking and V2 USDT settlement.
+        </p>
+      </div>
+
+      <div id="launchFeedback" class="hidden badge-confirmed rounded-xl px-4 py-2.5 text-xs font-semibold"></div>
+
+      <div class="flex flex-col gap-2.5">
+        <button type="button" onclick="triggerGoogleProvision()" class="btn-silver w-full py-3 rounded-xl font-bold text-sm" data-i18n="launch_google">
+          Continue with Google
+        </button>
+        <button type="button" onclick="closeLaunchModal()" class="btn-outline-silver w-full py-2.5 rounded-xl text-xs font-semibold" data-i18n="modal_cancel">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       INTERACTIVE APPLICATION ENGINE
+       ========================================================================= -->
+  <script>
+    const I18N = {
+      en: {
+        status_confirmed: "Confirmed",
+        status_pending: "Awaiting Confirmation",
+        status_settled: "Settled On-Chain",
+        nav_workspace: "Workspace",
+        nav_settlement: "Settlement",
+        nav_architecture: "Architecture",
+        nav_security: "Security",
+        nav_cta: "Launch Workspace",
+        hero_pill: "V2 Settlement Live · Dual-Approval Bilateral Ledger",
+        hero_title: "Financial Equilibrium Through Shared Clarity & Verified Settlement.",
+        hero_desc: "Maintain an institutional-grade bilateral ledger with your counterparties where no balance changes unilaterally. Every proposal requires dual-member sign-off and settles directly on Ethereum Mainnet in USDT.",
+        hero_cta_1: "Explore Live Ledger",
+        hero_cta_2: "Simulate V2 Settlement",
+        hero_card_title: "Bilateral Equilibrium Monitor",
+        hero_card_sub: "Riyadh Ventures ↔ Meridian Logistics",
+        hero_audit_badge: "Audit Integrity 100%",
+        hero_card_foot_l: "Dual-member cryptographic state parity",
+        kpi_net: "Net Balance",
+        kpi_incoming: "Incoming",
+        kpi_outgoing: "Outgoing",
+        kpi_incoming_full: "Incoming (Owed to You)",
+        kpi_outgoing_full: "Outgoing (You Owe)",
+        ws_eyebrow: "INTERACTIVE WORKSPACE",
+        ws_title: "Live Bilateral Ledger & Dual-Approval Simulator",
+        ws_subtitle: "Approve pending proposals, confirm removal requests, or submit a new obligation. Watch confirmed balances and the immutable audit log recalculate in real time.",
+        ws_btn_new: "New Proposal",
+        ws_btn_reset: "Reset Demo",
+        filter_all: "All",
+        ws_toggle_audit: "Immutable Audit Trail",
+        ws_audit_heading: "PostgreSQL Ordered Audit Log",
+        btn_approve: "Approve",
+        btn_approve_removal: "Approve Removal",
+        dir_incoming: "Incoming",
+        dir_outgoing: "Outgoing",
+        removal_label: "Removal Proposal",
+        settle_eyebrow: "V2 ON-CHAIN SETTLEMENT",
+        settle_title: "Transparent USDT Settlement & +4.00% Additive Protocol Fee",
+        settle_subtitle: "Select a confirmed payable entry from your workspace or enter any custom principal. The counterparty receives 100% of the principal while the V2 smart contract routes the 4.00% additive fee atomically.",
+        settle_select_label: "Select Confirmed Payable Entry or Custom Amount",
+        settle_custom_opt: "Custom Principal Amount (USDT)",
+        settle_principal_label: "Debt Principal (USDT)",
+        math_principal: "Debt Principal (100% routed to Counterparty)",
+        math_fee: "Additive Protocol Fee (4.00%)",
+        math_total: "Total Safe Payment Submission",
+        okx_title: "OKX Wallet Safe Payment Submission",
+        okx_step1: "Connect OKX Wallet",
+        okx_step1_sub: "Non-custodial Mainnet signer",
+        okx_step2: "Verify Split & Approve USDT",
+        okx_step2_sub: "Approve 100% principal + 4.00% fee allowance",
+        okx_step3: "Execute On-Chain Settlement",
+        okx_step3_sub: "Broadcast atomic V2 contract & record Tx hash",
+        okx_btn_connect: "Connect",
+        okx_btn_connected: "Connected",
+        okx_btn_approve: "Approve",
+        okx_btn_approved: "Approved",
+        okx_btn_execute: "Settle",
+        okx_btn_settled: "Settled",
+        okx_tx_label: "Verified Tx Hash:",
+        okx_copy: "Copy Hash",
+        okx_copied: "Copied!",
+        okx_reset: "Reset Settlement Simulator",
+        arch_eyebrow: "TECHNICAL TRUST ARCHITECTURE",
+        arch_title: "Built for Zero-Dispute Bilateral Governance",
+        pillar1_title: "Dual-Member Approval Governance",
+        pillar1_desc: "No unilateral balance changes or silent deletions. Every new obligation, edit, or removal remains isolated in Awaiting Confirmation until both members sign off.",
+        pillar2_title: "Ordered Ledger Sync & Immutable Audit Trail",
+        pillar2_desc: "Engineered on Next.js and Supabase PostgreSQL with Row-Level Security and strict monotonic state transitions, preserving an append-only audit trail of every action.",
+        pillar3_title: "Verified On-Chain Settlement",
+        pillar3_desc: "100% non-custodial Ethereum Mainnet USDT smart contract split via OKX Wallet, routing exact principal to the counterparty with a transparent 4.00% additive fee.",
+        parity_dark: "Royal Navy Mode",
+        parity_light: "Alabaster Mode",
+        final_cta_title: "Bring Institutional Clarity to Every Bilateral Obligation.",
+        final_cta_desc: "Launch a shared dual-approval workspace in seconds and settle verified USDT balances directly on Ethereum Mainnet.",
+        footer_copy: "© 2026 twazi | توازي. Non-Custodial Bilateral Ledger & V2 USDT Settlement.",
+        modal_prop_title: "New Bilateral Debt Proposal",
+        modal_prop_cp: "Counterparty Name",
+        modal_prop_note: "Obligation Description",
+        modal_prop_dir: "Direction",
+        modal_prop_amt: "Amount (USDT)",
+        modal_cancel: "Cancel",
+        modal_prop_submit: "Submit Proposal",
+        launch_title: "Initialize Bilateral Workspace",
+        launch_desc: "Sign in with Google OAuth to provision an isolated Supabase RLS workspace and pair with your counterparty for dual-approval tracking and V2 USDT settlement.",
+        launch_google: "Continue with Google",
+        launch_success: "Google OAuth Verified · Provisioning Bilateral Workspace..."
+      },
+      ar: {
+        status_confirmed: "مؤكد",
+        status_pending: "بانتظار التأكيد",
+        status_settled: "تمت التسوية على الشبكة",
+        nav_workspace: "مساحة العمل",
+        nav_settlement: "التسوية",
+        nav_architecture: "البنية التقنية",
+        nav_security: "الأمان",
+        nav_cta: "افتح مساحة العمل",
+        hero_pill: "تسوية V2 مفعّلة · سجل ثنائي بموافقة الطرفين",
+        hero_title: "توازن مالي مؤسسي عبر الوضوح المشترك والتسوية الموثّقة.",
+        hero_desc: "أدِر سجلاً مالياً ثنائياً مع شركائك دون أي تعديلات منفردة على الأرصدة. كل مقترح يتطلب اعتماد الطرفين ويُسوّى مباشرة بعملة USDT على شبكة إيثيريوم الرئيسية.",
+        hero_cta_1: "استكشف السجل التفاعلي",
+        hero_cta_2: "محاكاة تسوية V2",
+        hero_card_title: "مؤشر التوازن الثنائي المباشر",
+        hero_card_sub: "مشاريع الرياض ↔ ميريديان للوجستيات",
+        hero_audit_badge: "سلامة التدقيق 100%",
+        hero_card_foot_l: "تطابق مشفّر للحالة المالية بين الطرفين",
+        kpi_net: "صافي الرصيد",
+        kpi_incoming: "لك (وارد)",
+        kpi_outgoing: "عليك (صادر)",
+        kpi_incoming_full: "الرصيد الوارد (لك)",
+        kpi_outgoing_full: "الرصيد الصادر (عليك)",
+        ws_eyebrow: "مساحة العمل التفاعلية",
+        ws_title: "محاكي السجل الثنائي والموافقة المشتركة",
+        ws_subtitle: "اعتمد المقترحات المعلّقة، أكّد طلبات الإزالة، أو أضف التزاماً جديداً لتشاهد تحديث الأرصدة المؤكدة وسجل التدقيق فورياً.",
+        ws_btn_new: "مقترح جديد",
+        ws_btn_reset: "إعادة الضبط",
+        filter_all: "الكل",
+        ws_toggle_audit: "سجل التدقيق غير القابل للتغيير",
+        ws_audit_heading: "سجل تدقيق PostgreSQL المتسلسل",
+        btn_approve: "موافقة",
+        btn_approve_removal: "تأكيد الحذف",
+        dir_incoming: "وارد (لك)",
+        dir_outgoing: "صادر (عليك)",
+        removal_label: "طلب إزالة قيد",
+        settle_eyebrow: "تسوية الجيل الثاني على الشبكة",
+        settle_title: "تسوية USDT شفافة ورسوم بروتوكول مضافة +4.00%",
+        settle_subtitle: "اختر قيداً صادراً مؤكداً من مساحة العمل أو أدخل أي مبلغ مخصص. يستلم الطرف المقابل 100% من أصل الدين بينما يوجّه العقد الذكي رسوم 4.00% ذرياً.",
+        settle_select_label: "اختر قيداً مؤكداً للتسوية أو مبلغاً مخصصاً",
+        settle_custom_opt: "مبلغ أصل دين مخصص (USDT)",
+        settle_principal_label: "أصل الدين (USDT)",
+        math_principal: "أصل الدين (100% يُحوّل للطرف المقابل)",
+        math_fee: "رسوم البروتوكول المضافة (4.00%)",
+        math_total: "إجمالي الإرسال الآمن للدفعة",
+        okx_title: "الإرسال الآمن عبر محفظة OKX Wallet",
+        okx_step1: "ربط محفظة OKX Wallet",
+        okx_step1_sub: "موقّع غير وصائي على شبكة إيثيريوم",
+        okx_step2: "التحقق من التقسيم واعتماد USDT",
+        okx_step2_sub: "اعتماد 100% من الأصل + 4.00% رسوم البروتوكول",
+        okx_step3: "تنفيذ التسوية على الشبكة",
+        okx_step3_sub: "بث عقد V2 الذري وتوثيق هاش المعاملة",
+        okx_btn_connect: "ربط",
+        okx_btn_connected: "تم الربط",
+        okx_btn_approve: "اعتماد",
+        okx_btn_approved: "معتمد",
+        okx_btn_execute: "تسوية",
+        okx_btn_settled: "تمت التسوية",
+        okx_tx_label: "هاش المعاملة الموثّق:",
+        okx_copy: "نسخ الهاش",
+        okx_copied: "تم النسخ!",
+        okx_reset: "إعادة ضبط محاكي التسوية",
+        arch_eyebrow: "البنية التقنية والأمان",
+        arch_title: "مصمّم لحوكمة ثنائية خالية من النزاعات",
+        pillar1_title: "حوكمة الموافقة الثنائية للطرفين",
+        pillar1_desc: "لا تعديلات منفردة على الأرصدة ولا حذف صامت. يبقى كل التزام أو تعديل أو طلب حذف في حالة بانتظار التأكيد حتى يوقّعه الطرفان.",
+        pillar2_title: "مزامنة السجل المتسلسلة وسجل التدقيق",
+        pillar2_desc: "مبني على Next.js وقاعدة بيانات Supabase PostgreSQL مع حماية RLS وانتقالات حالة متسلسلة تحفظ سجلاً دائماً لكل إجراء.",
+        pillar3_title: "تسوية موثّقة على شبكة إيثيريوم",
+        pillar3_desc: "تسوية غير وصائية بنسبة 100% عبر محفظة OKX Wallet بعملة USDT مع توجيه كامل أصل الدين للطرف المقابل ورسوم مضافة شفافة 4.00%.",
+        parity_dark: "الوضع الكحلي الملكي",
+        parity_light: "الوضع الفاتح",
+        final_cta_title: "امنح كل التزام ثنائي وضوحاً مؤسسياً وتوازناً دائماً.",
+        final_cta_desc: "افتح مساحة عمل مشتركة بالموافقة الثنائية خلال ثوانٍ وسوِّ الأرصدة المؤكدة بعملة USDT مباشرة على إيثيريوم.",
+        footer_copy: "© 2026 twazi | توازي. سجل ديون ثنائي غير وصائي وتسوية USDT.",
+        modal_prop_title: "مقترح التزام ثنائي جديد",
+        modal_prop_cp: "اسم الطرف المقابل",
+        modal_prop_note: "وصف الالتزام",
+        modal_prop_dir: "الاتجاه",
+        modal_prop_amt: "المبلغ (USDT)",
+        modal_cancel: "إلغاء",
+        modal_prop_submit: "إرسال المقترح",
+        launch_title: "تهيئة مساحة العمل الثنائية",
+        launch_desc: "سجّل الدخول عبر Google OAuth لإنشاء مساحة عمل محمية بسياسات Supabase RLS والربط مع الطرف المقابل.",
+        launch_google: "المتابعة باستخدام Google",
+        launch_success: "تم التحقق عبر Google OAuth · جاري تجهيز مساحة العمل..."
+      }
+    };
+
+    let currentLang = "en";
+    let currentTheme = "dark";
+    let currentFilter = "all";
+    let seqCounter = 108;
+
+    const getInitialEntries = () => [
+      {
+        id: "LGR-401",
+        counterparty_en: "Meridian Logistics",
+        counterparty_ar: "ميريديان للوجستيات",
+        desc_en: "Q4 Warehouse Equipment Co-Purchase",
+        desc_ar: "شراء مشترك لمعدات المستودع — الربع الرابع",
+        direction: "incoming",
+        amount: 6000,
+        status: "confirmed",
+        pendingRemoval: false,
+        settled: false
+      },
+      {
+        id: "LGR-402",
+        counterparty_en: "Meridian Logistics",
+        counterparty_ar: "ميريديان للوجستيات",
+        desc_en: "Shared Freight Retainer",
+        desc_ar: "دفعة تعاقد الشحن المشترك",
+        direction: "outgoing",
+        amount: 1800,
+        status: "confirmed",
+        pendingRemoval: false,
+        settled: false
+      },
+      {
+        id: "LGR-403",
+        counterparty_en: "Meridian Logistics",
+        counterparty_ar: "ميريديان للوجستيات",
+        desc_en: "GCC Port Customs Split",
+        desc_ar: "تقاسم رسوم التخليص الجمركي للميناء",
+        direction: "incoming",
+        amount: 1450,
+        status: "pending",
+        pendingRemoval: false,
+        settled: false
+      },
+      {
+        id: "LGR-404",
+        counterparty_en: "Meridian Logistics",
+        counterparty_ar: "ميريديان للوجستيات",
+        desc_en: "Duplicate Packaging Invoice",
+        desc_ar: "فاتورة تغليف مكررة",
+        direction: "outgoing",
+        amount: 420,
+        status: "confirmed",
+        pendingRemoval: true,
+        settled: false
+      }
+    ];
+
+    const getInitialAudit = () => [
+      {
+        seq: 108,
+        time: "14:22 UTC",
+        en: "SEQ #108 · Meridian Logistics proposed GCC Port Customs Split (+1,450.00 USDT) — Awaiting Confirmation",
+        ar: "تسلسل #108 · اقترحت ميريديان تقاسم رسوم التخليص (+1,450.00 USDT) — بانتظار التأكيد"
+      },
+      {
+        seq: 107,
+        time: "13:45 UTC",
+        en: "SEQ #107 · Removal requested for Duplicate Packaging Invoice (420.00 USDT) — Awaiting Confirmation",
+        ar: "تسلسل #107 · طُلب حذف فاتورة التغليف المكررة (420.00 USDT) — بانتظار التأكيد"
+      },
+      {
+        seq: 106,
+        time: "11:10 UTC",
+        en: "SEQ #106 · Dual-Member Approval completed for Q4 Warehouse Equipment Co-Purchase (6,000.00 USDT) — Confirmed",
+        ar: "تسلسل #106 · اكتمل الاعتماد الثنائي لشراء معدات المستودع (6,000.00 USDT) — مؤكد"
+      }
+    ];
+
+    let entries = getInitialEntries();
+    let auditLog = getInitialAudit();
+
+    // Settlement Simulator State
+    let okxStep = 0; // 0: idle, 1: connected, 2: approved, 3: settled
+    let selectedEntryId = "LGR-402";
+    let settlePrincipal = 1800;
+
+    function fmtUSDT(n, showPlus = false) {
+      const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (n < 0) return `-$${s} USDT`;
+      if (showPlus && n > 0) return `+$${s} USDT`;
+      return `$${s} USDT`;
+    }
+
+    function fmtPlainUSDT(n) {
+      return `${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USDT`;
+    }
+
+    function nowUTC() {
+      const d = new Date();
+      return d.toISOString().slice(11, 16) + " UTC";
+    }
+
+    // =========================================================================
+    // RENDER WORKSPACE, HERO MIRROR, PAYABLE SELECTOR & AUDIT LOG
+    // =========================================================================
+    function renderAll(flashId = null) {
+      const t = I18N[currentLang];
+
+      // Compute Confirmed Unsettled Balances
+      let incoming = 0;
+      let outgoing = 0;
+      entries.forEach((e) => {
+        if (e.status === "confirmed" && !e.settled) {
+          if (e.direction === "incoming") incoming += e.amount;
+          if (e.direction === "outgoing") outgoing += e.amount;
+        }
+      });
+      const net = incoming - outgoing;
+
+      // Update Hero & Workspace KPIs
+      ["heroNetPosition", "wsKpiNet"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.textContent = fmtUSDT(net, true);
+        el.style.color = net >= 0 ? "var(--emerald-text)" : "var(--amber-text)";
+      });
+      document.getElementById("heroIncoming").textContent = fmtUSDT(incoming);
+      document.getElementById("wsKpiIncoming").textContent = fmtUSDT(incoming);
+      document.getElementById("heroOutgoing").textContent = fmtUSDT(outgoing);
+      document.getElementById("wsKpiOutgoing").textContent = fmtUSDT(outgoing);
+      document.getElementById("heroSeqNum").textContent = seqCounter;
+
+      // Filter Entries
+      const filtered = entries.filter((e) => {
+        if (currentFilter === "confirmed") return e.status === "confirmed" && !e.pendingRemoval;
+        if (currentFilter === "pending") return e.status === "pending" || e.pendingRemoval;
+        return true;
+      });
+
+      const listEl = document.getElementById("ledgerList");
+      listEl.innerHTML = "";
+
+      filtered.forEach((e) => {
+        const cp = currentLang === "ar" ? e.counterparty_ar : e.counterparty_en;
+        const desc = currentLang === "ar" ? e.desc_ar : e.desc_en;
+        const dirTxt = e.direction === "incoming" ? t.dir_incoming : t.dir_outgoing;
+        const sign = e.direction === "incoming" ? "+" : "-";
+        const flashCls = flashId === e.id ? "flash-confirmed" : "";
+
+        let badgeHtml = "";
+        let actionHtml = "";
+
+        if (e.settled) {
+          badgeHtml = `<span class="badge-confirmed px-2.5 py-0.5 rounded-full text-[11px] font-bold">${t.status_settled}</span>`;
+        } else if (e.status === "pending") {
+          badgeHtml = `<span class="badge-pending px-2.5 py-0.5 rounded-full text-[11px] font-bold">${t.status_pending}</span>`;
+          actionHtml = `<button type="button" onclick="approveEntry('${e.id}')" class="btn-silver px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap">✓ ${t.btn_approve}</button>`;
+        } else if (e.pendingRemoval) {
+          badgeHtml = `<span class="badge-pending px-2.5 py-0.5 rounded-full text-[11px] font-bold">${t.removal_label} · ${t.status_pending}</span>`;
+          actionHtml = `<button type="button" onclick="approveRemoval('${e.id}')" class="btn-outline-silver px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap" style="border-color: var(--amber-border); color: var(--amber-text);">✓ ${t.btn_approve_removal}</button>`;
+        } else {
+          badgeHtml = `<span class="badge-confirmed px-2.5 py-0.5 rounded-full text-[11px] font-bold">${t.status_confirmed}</span>`;
+        }
+
+        const card = document.createElement("div");
+        card.className = `surface-subtle rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${flashCls}`;
+        card.innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px]" style="color: var(--text-muted);">${e.id}</span>
+              <span class="text-sm font-bold" style="color: var(--text-primary);">${desc}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded surface-card font-medium" style="color: var(--text-secondary);">${dirTxt}</span>
+            </div>
+            <div class="text-xs" style="color: var(--text-secondary);">${cp}</div>
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+            <div class="text-right rtl:text-left">
+              <div class="tabular-mono text-sm sm:text-base font-bold ${e.settled ? 'line-through opacity-60' : ''}" style="color: var(--text-primary);">
+                ${sign}${fmtPlainUSDT(e.amount)}
+              </div>
+              <div class="mt-1 flex justify-end rtl:justify-start">${badgeHtml}</div>
+            </div>
+            ${actionHtml}
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      // Render Audit Log
+      document.getElementById("auditCountBadge").textContent = auditLog.length;
+      const auditEl = document.getElementById("auditLogList");
+      auditEl.innerHTML = "";
+      auditLog.forEach((log) => {
+        const row = document.createElement("div");
+        row.className = "text-xs py-1.5 px-3 rounded-lg surface-card flex flex-col sm:flex-row sm:items-center justify-between gap-1";
+        row.innerHTML = `
+          <span style="color: var(--text-primary);">${currentLang === "ar" ? log.ar : log.en}</span>
+          <span class="tabular-mono text-[11px] shrink-0" style="color: var(--text-muted);">${log.time}</span>
+        `;
+        auditEl.appendChild(row);
+      });
+
+      // Refresh Payable Selector in V2 Settlement Calculator
+      populatePayableSelector();
+    }
+
+    function setLedgerFilter(filter) {
+      currentFilter = filter;
+      const map = { all: "filterAll", confirmed: "filterConfirmed", pending: "filterPending" };
+      Object.keys(map).forEach((k) => {
+        const btn = document.getElementById(map[k]);
+        if (k === filter) {
+          btn.className = "pill-tab-active px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all";
+        } else {
+          btn.className = "btn-outline-silver px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all";
+        }
+      });
+      renderAll();
+    }
+
+    function toggleAuditDrawer() {
+      document.getElementById("auditTrailDrawer").classList.toggle("hidden");
+    }
+
+    function approveEntry(id) {
+      const item = entries.find((e) => e.id === id);
+      if (!item) return;
+      item.status = "confirmed";
+      seqCounter++;
+      auditLog.unshift({
+        seq: seqCounter,
+        time: nowUTC(),
+        en: `SEQ #${seqCounter} · Approved "${item.desc_en}" (${fmtPlainUSDT(item.amount)}) — Confirmed`,
+        ar: `تسلسل #${seqCounter} · تمت الموافقة على "${item.desc_ar}" (${fmtPlainUSDT(item.amount)}) — مؤكد`
+      });
+      renderAll(id);
+    }
+
+    function approveRemoval(id) {
+      const idx = entries.findIndex((e) => e.id === id);
+      if (idx === -1) return;
+      const removed = entries.splice(idx, 1)[0];
+      seqCounter++;
+      auditLog.unshift({
+        seq: seqCounter,
+        time: nowUTC(),
+        en: `SEQ #${seqCounter} · Dual-Approved Removal of "${removed.desc_en}" (${fmtPlainUSDT(removed.amount)}) — Archived`,
+        ar: `تسلسل #${seqCounter} · تم تأكيد حذف "${removed.desc_ar}" (${fmtPlainUSDT(removed.amount)}) — مؤرشف`
+      });
+      renderAll();
+    }
+
+    function resetLedgerDemo() {
+      seqCounter = 108;
+      entries = getInitialEntries();
+      auditLog = getInitialAudit();
+      selectedEntryId = "LGR-402";
+      settlePrincipal = 1800;
+      document.getElementById("settlePrincipalInput").value = 1800;
+      resetOkxFlow();
+      renderAll();
+      updateSettlementMath();
+    }
+
+    // =========================================================================
+    // NEW PROPOSAL MODAL
+    // =========================================================================
+    function openProposalModal() {
+      const m = document.getElementById("proposalModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeProposalModal() {
+      const m = document.getElementById("proposalModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function submitProposalModal() {
+      const cp = document.getElementById("propCounterparty").value.trim() || "Meridian Logistics";
+      const note = document.getElementById("propNote").value.trim() || (currentLang === "ar" ? "تسوية شحن مشترك" : "Shared Logistics Settlement");
+      const dir = document.getElementById("propDirection").value;
+      let amt = parseFloat(document.getElementById("propAmount").value);
+      if (isNaN(amt) || amt <= 0) amt = 950;
+
+      const newId = "LGR-" + (405 + entries.length);
+      entries.unshift({
+        id: newId,
+        counterparty_en: cp,
+        counterparty_ar: cp,
+        desc_en: note,
+        desc_ar: note,
+        direction: dir,
+        amount: amt,
+        status: "pending",
+        pendingRemoval: false,
+        settled: false
+      });
+      seqCounter++;
+      auditLog.unshift({
+        seq: seqCounter,
+        time: nowUTC(),
+        en: `SEQ #${seqCounter} · Proposed "${note}" (${fmtPlainUSDT(amt)}) — Awaiting Confirmation`,
+        ar: `تسلسل #${seqCounter} · تم اقتراح "${note}" (${fmtPlainUSDT(amt)}) — بانتظار التأكيد`
+      });
+
+      document.getElementById("propNote").value = "";
+      closeProposalModal();
+      renderAll(newId);
+    }
+
+    // =========================================================================
+    // V2 SETTLEMENT CALCULATOR & 3-STEP OKX WALLET FLOW
+    // =========================================================================
+    function populatePayableSelector() {
+      const sel = document.getElementById("payableSelect");
+      const t = I18N[currentLang];
+      const payables = entries.filter((e) => e.status === "confirmed" && e.direction === "outgoing" && !e.pendingRemoval && !e.settled);
+
+      sel.innerHTML = "";
+      payables.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.id} · ${currentLang === "ar" ? p.desc_ar : p.desc_en} (${fmtPlainUSDT(p.amount)})`;
+        if (p.id === selectedEntryId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      const customOpt = document.createElement("option");
+      customOpt.value = "custom";
+      customOpt.textContent = t.settle_custom_opt;
+      if (selectedEntryId === "custom" || payables.length === 0) customOpt.selected = true;
+      sel.appendChild(customOpt);
+    }
+
+    function onPayableSelectChange() {
+      const val = document.getElementById("payableSelect").value;
+      selectedEntryId = val;
+      if (val !== "custom") {
+        const entry = entries.find((e) => e.id === val);
+        if (entry) {
+          settlePrincipal = entry.amount;
+          document.getElementById("settlePrincipalInput").value = entry.amount;
+        }
+      }
+      resetOkxFlow();
+      updateSettlementMath();
+    }
+
+    function onCustomPrincipalInput(val) {
+      let num = parseFloat(val);
+      if (isNaN(num) || num < 0) num = 0;
+      settlePrincipal = num;
+      selectedEntryId = "custom";
+      document.getElementById("payableSelect").value = "custom";
+      updateSettlementMath();
+    }
+
+    function updateSettlementMath() {
+      const fee = settlePrincipal * 0.04;
+      const total = settlePrincipal + fee;
+      document.getElementById("mathPrincipalVal").textContent = fmtPlainUSDT(settlePrincipal);
+      document.getElementById("mathFeeVal").textContent = "+" + fmtPlainUSDT(fee);
+      document.getElementById("mathTotalVal").textContent = fmtPlainUSDT(total);
+    }
+
+    function executeOkxStep(step) {
+      const t = I18N[currentLang];
+
+      if (step === 1 && okxStep === 0) {
+        okxStep = 1;
+        document.getElementById("okxStep1Num").textContent = "✓";
+        document.getElementById("okxStep1Num").style.color = "var(--emerald-text)";
+        document.getElementById("okxStep1Num").style.borderColor = "var(--emerald-border)";
+        document.getElementById("okxWalletAddr").textContent = "0x4E8a...91F2 (OKX Wallet)";
+        const b1 = document.getElementById("btnOkxStep1");
+        b1.textContent = t.okx_btn_connected;
+        b1.disabled = true;
+        b1.className = "badge-confirmed px-3 py-1.5 rounded-lg text-xs font-bold";
+
+        // Enable Step 2
+        document.getElementById("okxStep2").classList.remove("opacity-60");
+        const b2 = document.getElementById("btnOkxStep2");
+        b2.disabled = false;
+        b2.className = "btn-silver px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap";
+      } else if (step === 2 && okxStep === 1) {
+        okxStep = 2;
+        document.getElementById("okxStep2Num").textContent = "✓";
+        document.getElementById("okxStep2Num").style.color = "var(--emerald-text)";
+        document.getElementById("okxStep2Num").style.borderColor = "var(--emerald-border)";
+        const b2 = document.getElementById("btnOkxStep2");
+        b2.textContent = t.okx_btn_approved;
+        b2.disabled = true;
+        b2.className = "badge-confirmed px-3 py-1.5 rounded-lg text-xs font-bold";
+
+        // Enable Step 3
+        document.getElementById("okxStep3").classList.remove("opacity-60");
+        const b3 = document.getElementById("btnOkxStep3");
+        b3.disabled = false;
+        b3.className = "btn-silver px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap";
+      } else if (step === 3 && okxStep === 2) {
+        okxStep = 3;
+        document.getElementById("okxStep3Num").textContent = "✓";
+        document.getElementById("okxStep3Num").style.color = "var(--emerald-text)";
+        document.getElementById("okxStep3Num").style.borderColor = "var(--emerald-border)";
+        const b3 = document.getElementById("btnOkxStep3");
+        b3.textContent = t.okx_btn_settled;
+        b3.disabled = true;
+        b3.className = "badge-confirmed px-3 py-1.5 rounded-lg text-xs font-bold";
+
+        // Generate Simulated Ethereum Mainnet Tx Hash
+        const hex = "0123456789abcdef";
+        let mid = "";
+        for (let i = 0; i < 4; i++) mid += hex[Math.floor(Math.random() * 16)];
+        const txHash = `0x8c2d${mid}...7b4e`;
+        document.getElementById("okxTxHash").textContent = txHash;
+        document.getElementById("okxReceiptBox").classList.remove("hidden");
+
+        const pill = document.getElementById("okxStatusPill");
+        pill.className = "badge-confirmed px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap flash-confirmed";
+        pill.textContent = t.status_confirmed;
+
+        // Mark selected ledger entry as settled if applicable
+        if (selectedEntryId !== "custom") {
+          const target = entries.find((e) => e.id === selectedEntryId);
+          if (target) target.settled = true;
+        }
+
+        seqCounter++;
+        const totalPaid = fmtPlainUSDT(settlePrincipal * 1.04);
+        auditLog.unshift({
+          seq: seqCounter,
+          time: nowUTC(),
+          en: `SEQ #${seqCounter} · On-Chain V2 Settlement Executed (${totalPaid}) · Tx ${txHash} — Confirmed`,
+          ar: `تسلسل #${seqCounter} · تنفيذ تسوية V2 على الشبكة (${totalPaid}) · هاش ${txHash} — مؤكد`
+        });
+
+        renderAll(selectedEntryId !== "custom" ? selectedEntryId : null);
+      }
+    }
+
+    function resetOkxFlow() {
+      okxStep = 0;
+      const t = I18N[currentLang];
+
+      [1, 2, 3].forEach((n) => {
+        const numEl = document.getElementById(`okxStep${n}Num`);
+        numEl.textContent = String(n);
+        numEl.style.color = "var(--text-secondary)";
+        numEl.style.borderColor = "var(--border-silver)";
+      });
+
+      document.getElementById("okxWalletAddr").textContent = t.okx_step1_sub;
+      const b1 = document.getElementById("btnOkxStep1");
+      b1.disabled = false;
+      b1.textContent = t.okx_btn_connect;
+      b1.className = "btn-silver px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap";
+
+      document.getElementById("okxStep2").classList.add("opacity-60");
+      const b2 = document.getElementById("btnOkxStep2");
+      b2.disabled = true;
+      b2.textContent = t.okx_btn_approve;
+      b2.className = "btn-outline-silver px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap disabled:opacity-40";
+
+      document.getElementById("okxStep3").classList.add("opacity-60");
+      const b3 = document.getElementById("btnOkxStep3");
+      b3.disabled = true;
+      b3.textContent = t.okx_btn_execute;
+      b3.className = "btn-outline-silver px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap disabled:opacity-40";
+
+      document.getElementById("okxReceiptBox").classList.add("hidden");
+      const pill = document.getElementById("okxStatusPill");
+      pill.className = "badge-pending px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap";
+      pill.textContent = t.status_pending;
+    }
+
+    function copySettlementHash() {
+      const txt = document.getElementById("okxTxHash").textContent;
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        const btn = document.getElementById("btnCopyTx");
+        btn.textContent = I18N[currentLang].okx_copied;
+        setTimeout(() => { btn.textContent = I18N[currentLang].okx_copy; }, 1500);
+      } catch (err) {
+        console.error("Copy error:", err);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // THEME & BILINGUAL RTL CONTROLS
+    // =========================================================================
+    function setTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("iconSun").classList.toggle("hidden", theme === "light");
+      document.getElementById("iconMoon").classList.toggle("hidden", theme === "dark");
+    }
+
+    function toggleTheme() {
+      setTheme(currentTheme === "dark" ? "light" : "dark");
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "ar" : "en";
+      document.documentElement.setAttribute("lang", currentLang);
+      document.documentElement.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+
+      document.getElementById("langEN").className = currentLang === "en" ? "font-sans font-bold" : "font-sans opacity-60";
+      document.getElementById("langAR").className = currentLang === "ar" ? "font-arabic font-bold" : "font-arabic opacity-65";
+
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      renderAll();
+      if (okxStep === 0) resetOkxFlow();
+    }
+
+    // =========================================================================
+    // LAUNCH WORKSPACE MODAL
+    // =========================================================================
+    function openLaunchModal() {
+      document.getElementById("launchFeedback").classList.add("hidden");
+      const m = document.getElementById("launchModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeLaunchModal() {
+      const m = document.getElementById("launchModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function triggerGoogleProvision() {
+      const fb = document.getElementById("launchFeedback");
+      fb.textContent = I18N[currentLang].launch_success;
+      fb.classList.remove("hidden");
+      setTimeout(closeLaunchModal, 1400);
+    }
+
+    // Init
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      updateSettlementMath();
+    });
+  </script>
+</body>
+</html>
